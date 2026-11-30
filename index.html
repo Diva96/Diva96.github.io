@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divagar Yogananth</title>
+<meta name="description" content="Divagar Yogananth: Computing Science student, software developer, business analyst, project manager and web developer based in London.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE modern, confident, colourful: a recruiter sees name, roles and proof in the first screen
+   IDEA the software lifecycle as an orbit: Analyse, Plan, Build, Ship, one station per role he wants
+   PICTURE a live orbit ring in the cobalt hero; a token circles, each role lights its station and its skills
+   COLOUR cobalt #2b45ff field, white, coral #ff5d3a accent, sun #ffc93c highlight; night ground #0b0e1c
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT hero band: copy left, orbit right; phone stacks copy, orbit, buttons. Then projects, skills, experience, education, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e1c);--ink:light-dark(#0e1230,#eef0ff);--soft:light-dark(#4b5275,#a9b0d6);--line:light-dark(#e3e6f5,#22284a);--panel:light-dark(#f4f6ff,#121731);--cobalt:#2b45ff;--deep:#1a2bc4;--coral:#ff5d3a;--sun:#ffc93c;--link:light-dark(#2b45ff,#9aa8ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+a{color:var(--link)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:var(--cobalt);color:#fff;padding:0 max(5vw,16px);transition:box-shadow .3s}
+nav.sc{box-shadow:0 6px 24px rgba(10,20,90,.25)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 18px "Space Grotesk",sans-serif;margin-right:auto}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--sun);color:#0e1230;font-style:normal;font-size:15px}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:9px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.14)}
+.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 30%,rgba(255,255,255,.14),transparent 45%),radial-gradient(circle at 10% 110%,var(--deep),transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hi{font-size:17px;font-weight:600;color:var(--sun);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.hi .dot{width:10px;height:10px;border-radius:50%;background:#3ee08f;box-shadow:0 0 0 0 rgba(62,224,143,.6);animation:pulse 2s infinite}
+h1{font-size:clamp(44px,6.6vw,84px);line-height:1;margin:0 0 18px;font-weight:700}
+.rot{font:600 clamp(24px,2.8vw,34px)/1.2 "Space Grotesk",sans-serif;margin:0 0 20px;min-height:1.25em;display:flex;flex-wrap:wrap;gap:0 .35em}
+.rot b{color:var(--sun);font-weight:700;border-right:3px solid var(--coral);padding-right:4px;white-space:nowrap}
+.lede{font-size:clamp(17px,1.4vw,19px);color:rgba(255,255,255,.86);max-width:36em;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid currentColor;color:inherit;background:transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.hot{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 8px 0 #c73a1c}
+.btn.hot:hover{transform:translateY(3px);box-shadow:0 5px 0 #c73a1c}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;max-width:520px}
+.stats div{border-top:2px solid rgba(255,255,255,.35);padding-top:10px}
+.stats b{display:block;font:700 clamp(26px,3vw,36px)/1 "Space Grotesk",sans-serif;color:#fff}
+.stats span{font-size:14px;color:rgba(255,255,255,.8)}
+.fig{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin-inline:auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rolecard{margin:14px auto 0;max-width:560px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 18px;min-height:112px}
+.rolecard h3{margin:0 0 4px;font-size:20px;color:var(--sun)}
+.rolecard p{margin:0 0 10px;font-size:15px;color:rgba(255,255,255,.9)}
+.rolecard ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.rolecard li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:#fff;color:var(--cobalt)}
+.marq{background:var(--sun);color:#0e1230;overflow:hidden;white-space:nowrap;border-block:2px solid #0e1230}
+.marq div{display:inline-flex;gap:34px;padding:14px 0;font:700 18px "Space Grotesk",sans-serif;animation:slide 38s linear infinite}
+.marq span::after{content:"✦";margin-left:34px;color:var(--coral)}
+h2{font-size:clamp(34px,4.2vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 36px;max-width:46em;font-size:17px}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.win{border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(20,30,120,.45);overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .5s}
+.win:hover{transform:none}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--cobalt);color:#fff;font-size:14px;font-weight:600}
+.bar i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.4)}
+.bar i:first-child{background:var(--coral)}.bar i:nth-child(2){background:var(--sun)}
+.bar span{margin-left:8px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px}
+.form label{font-size:13px;font-weight:600;color:var(--soft);display:grid;gap:4px}
+.form .in{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.acts span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:8px;background:var(--bg);border:1.5px solid var(--line)}
+.acts .a1{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.acts .a2{border-color:var(--coral);color:var(--coral)}
+.tbl{overflow-x:auto;padding:0 16px 16px}
+.tbl table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--bg);border-radius:8px;overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{background:color-mix(in srgb,var(--cobalt) 10%,var(--bg));font-weight:600}
+.tbl tr.sel td{background:color-mix(in srgb,var(--sun) 35%,var(--bg))}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.ptag{display:inline-block;font-size:13px;font-weight:700;color:var(--coral);margin-bottom:8px}
+.proj h3{font-size:clamp(28px,3vw,38px);line-height:1.05;margin:0 0 12px}
+.feats{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.feats li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.feats li::before{content:"";width:22px;height:22px;margin-top:2px;border-radius:7px;background:var(--cobalt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.stack li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+.dark{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:48px}
+.card{position:relative;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(20,30,120,.4);border-color:var(--cobalt)}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{margin:0 0 14px;color:var(--soft);font-size:15.5px}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
+.browser .bar{background:#0e1230}
+.url{flex:1;background:rgba(255,255,255,.12);border-radius:6px;padding:3px 10px;font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site{background:var(--bg);font-size:13px}
+.snav{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.snav b{margin-right:auto;color:var(--cobalt);font-family:"Space Grotesk",sans-serif;font-size:15px}
+.snav span{color:var(--soft)}
+.shero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:center;padding:16px 14px;background:color-mix(in srgb,var(--cobalt) 9%,var(--bg))}
+.shero b{display:block;font:700 clamp(17px,2vw,22px)/1.1 "Space Grotesk",sans-serif;margin-bottom:6px}
+.shero span{display:block;color:var(--soft);margin-bottom:10px}
+.shero em{font-style:normal;font-weight:600;background:var(--coral);color:#fff;padding:6px 12px;border-radius:8px;display:inline-block}
+.shero svg{width:100%;max-height:110px}
+.scal{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal i{font-style:normal;text-align:center;padding:5px 0;border-radius:6px;background:var(--panel)}
+.cal .ev{background:color-mix(in srgb,var(--sun) 55%,var(--bg));font-weight:700}
+.cal .on{background:var(--cobalt);color:#fff}
+.evs{display:grid;gap:6px}
+.evs span{border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--soft)}
+.evs b{display:block;color:var(--ink)}
+.a11y{display:flex;gap:6px;padding:0 14px 14px;flex-wrap:wrap}
+.a11y span{border:1.5px solid var(--ink);border-radius:6px;padding:3px 8px;font-weight:600}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:var(--panel)}
+.pf{display:flex;flex-wrap:wrap;gap:8px;margin:64px 0 0}
+.pf button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.pf button[aria-pressed=true]{background:#0e1230;border-color:#0e1230;color:#fff}
+.cards{margin-top:20px}
+.card.hide{display:none}
+.card .ttag{font-size:13px;font-weight:700;color:var(--coral)}
+.card ul.hl{margin:0 0 14px;padding-left:18px;color:var(--soft);font-size:15px}
+.card ul.hl li{margin:3px 0}
+.card .lk{display:flex;gap:14px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.card .lk a{display:inline-flex;align-items:center;min-height:44px}
+.card{display:flex;flex-direction:column}
+.card .lk{margin-top:auto}
+.alt{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{min-height:46px;padding:0 18px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:all .2s}
+.tabs button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;list-style:none;margin:0;padding:0}
+.sk li{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:600;font-size:15px;transition:opacity .3s,transform .3s,border-color .3s}
+.sk li i{width:10px;height:10px;border-radius:3px;flex:none}
+.sk li.off{opacity:.25;transform:scale(.97)}
+.sk li.on{border-color:var(--cobalt)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,64px)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 28px 36px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--cobalt)}
+.tl li.now::before{background:var(--coral);border-color:var(--coral)}
+.tl time{font-size:14px;font-weight:600;color:var(--coral);white-space:nowrap}
+.tl h3{margin:2px 0 0;font-size:20px}
+.tl .org{color:var(--link);font-weight:600;margin:0 0 4px;font-size:15.5px}
+.tl p{margin:0;color:var(--soft);font-size:15.5px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--panel);border:1px solid var(--line);margin-left:6px;vertical-align:3px;color:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.edu .card{padding:22px}
+.edu .yr{font-size:13px;font-weight:700;color:var(--cobalt)}
+.contact{background:var(--coral);color:#fff;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(40px,6vw,76px)}
+.contact .sub{color:rgba(255,255,255,.9)}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl li{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 14px}
+.cl b{min-width:5.5em;font-weight:600}
+.cl a{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.copy{margin-left:auto;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:#fff;color:var(--coral)}
+.contact .btn.hot{background:#0e1230;border-color:#0e1230;box-shadow:0 8px 0 #000}
+footer{background:#0e1230;color:#c8cdf0;padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+.in1{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.in2{animation:up .8s .12s cubic-bezier(.2,.8,.2,1) both}
+.in3{animation:up .8s .24s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(62,224,143,0)}100%{box-shadow:0 0 0 0 rgba(62,224,143,0)}}
+@media(max-width:900px){.hero .wrap,.proj,.two{grid-template-columns:minmax(0,1fr)}.win{transform:none}}
+@media(max-width:640px){.shero,.scal{grid-template-columns:minmax(0,1fr)}.shero svg{display:none}.links{display:none}.form{grid-template-columns:minmax(0,1fr)}.stats b{font-size:26px}.copy{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>DY</i>Divagar Yogananth</a>
+    <div class="links">
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="hi in1"><span class="dot"></span>Open to IT roles in London</p>
+      <h1 class="in1">Divagar Yogananth</h1>
+      <p class="rot in2" aria-live="polite"><span>I work as a</span><b id="rot">Software Developer</b></p>
+      <p class="lede in2">I turn business needs into working software. I bring years of support and customer work, including a support analyst role for a UK software client, and I'm now studying Computing Science at Coventry University London. I've built six projects, from a live accessible website to tested Python business apps.</p>
+      <div class="cta in3">
+        <a class="btn hot" href="#work">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="stats in3">
+        <div><b>8+</b><span>years in work since 2017</span></div>
+        <div><b>10+</b><span>languages and frameworks</span></div>
+        <div><b>6</b><span>projects on GitHub</span></div>
+      </div>
+    </div>
+    <div class="in2">
+      <div class="fig" id="orbit" role="img" aria-label="The software lifecycle as a loop: Analyse as a business analyst, Plan as a project manager, Build as a software developer, Ship as a web developer."></div>
+      <div class="rolecard" id="rc" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Six projects on my GitHub: a live accessible website, and Python apps with tested business logic, algorithms and databases.</p>
+    <div class="proj">
+      <div>
+        <div class="win browser" aria-label="Illustration of the Community Wellbeing Hub website">
+          <div class="bar"><i></i><i></i><i></i><span class="url">diva96.github.io/community-wellbeing-hub</span></div>
+          <div class="site">
+            <div class="snav"><b>Wellbeing Hub</b><span>Services</span><span>Events</span><span>Booking</span><span>News</span><span>Contact</span></div>
+            <div class="shero"><div><b>Your community, your wellbeing</b><span>Services, events and support near you</span><em>Book a session</em></div><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="44" r="30" fill="#ffc93c"/><path d="M60 64c-14-10-24-18-24-28a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 10-10 18-24 28z" fill="#ff5d3a"/></svg></div>
+            <div class="scal">
+              <div class="cal"><i class="">1</i><i class="">2</i><i class="ev">3</i><i class="">4</i><i class="">5</i><i class="">6</i><i class="">7</i><i class="">8</i><i class="ev">9</i><i class="">10</i><i class="">11</i><i class="ev on">12</i><i class="">13</i><i class="">14</i></div>
+              <div class="evs"><span><b>Yoga for all</b>Thu 10:00</span><span><b>Family drop-in</b>Sat 11:00</span></div>
+            </div>
+            <div class="a11y"><span>A−</span><span>A+</span><span>High contrast</span></div>
+          </div>
+        </div>
+        <p class="note">Illustration of the live site's home page and events calendar.</p>
+      </div>
+      <div>
+        <span class="ptag">Featured · Website · Live</span>
+        <h3>Community Wellbeing Hub</h3>
+        <p>A six-page website for a local community wellbeing centre. Visitors can browse services, find events, book sessions and get in touch. It's built with no frameworks.</p>
+        <ul class="feats">
+          <li><span><b>Interactive events calendar.</b> Calendar and list views, category filters, event details and an add-to-calendar option.</span></li>
+          <li><span><b>Multi-step booking form.</b> Real-time validation, saved drafts and email confirmation through EmailJS.</span></li>
+          <li><span><b>Accessibility first.</b> Text-size and high-contrast toolbar, skip links, keyboard shortcuts, focus trapping, ARIA labels and reduced-motion support.</span></li>
+          <li><span><b>Mobile-first.</b> Responsive at four breakpoints, about 2,900 lines of modular JavaScript.</span></li>
+        </ul>
+        <ul class="stack"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>EmailJS</li><li>GitHub Pages</li></ul>
+        <div class="cta" style="margin-top:0">
+          <a class="btn hot" href="https://diva96.github.io/community-wellbeing-hub/">View live site</a>
+          <a class="btn line" href="https://github.com/Diva96/community-wellbeing-hub">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pf" id="pf" role="group" aria-label="Filter projects"></div>
+    <div class="cards" id="pc"></div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Choose a role to see the skills I use for it.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter skills by role"></div>
+    <ul class="sk" id="sk"></ul>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap two">
+    <div>
+      <h2>Experience</h2>
+      <p class="sub">Technical support for a UK software client, built on years of customer-facing work. Explaining technology to the people who use it is the core of business analysis and project delivery.</p>
+    </div>
+    <ol class="tl">
+      <li class="now"><time>From Jun 2022</time><h3>Support Analyst</h3><p class="org">Adelanka (Pvt) Ltd</p><p>Supported Soundmouse, a UK-based software client, working with its software and its users.</p></li>
+      <li><time>From Oct 2018</time><h3>Customer Care Executive</h3><p class="org">BIMA Lanka Insurance Brokers (Pvt) Ltd</p><p>Customer care for an insurance broker.</p></li>
+      <li><time>From Jan 2017</time><h3>Customer Care Executive</h3><p class="org">AEGIS, Head Office</p><p>Customer care at head office.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="education">
+  <div class="wrap">
+    <h2>Education and certifications</h2>
+    <p class="sub">A computing foundation in Colombo, and now a degree in London.</p>
+    <div class="edu">
+      <div class="card"><span class="yr">Degree</span><h3>BSc Computing Science</h3><p>Coventry University London, Dagenham campus</p></div>
+      <div class="card"><span class="yr">Diploma</span><h3>Higher National Diploma</h3><p>Pioneer Institute of Business &amp; Technology, Colombo. Awarded by the University of Greenwich.</p></div>
+      <div class="card"><span class="yr">Diploma</span><h3>International Foundation Diploma</h3><p>IDM City Campus, Colombo</p></div>
+      <div class="card"><span class="yr">Certification</span><h3>DevOps Engineer Master Program</h3><p>Linux, shell scripting, Git, Maven, Tomcat, Apache, SonarQube, Nexus, Jenkins, Docker, Kubernetes, Ansible, AWS and monitoring, with hands-on projects.</p></div>
+      <div class="card"><span class="yr">Certification</span><h3>Certificate in Web Design</h3><p>IDM City Campus. HTML, computer graphics and multimedia.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Let's build something.</h2>
+      <p class="sub">I'm looking for software developer, business analyst, project manager and web developer roles, and I'm open to all IT positions.</p>
+      <a class="btn hot" href="mailto:Divayoga4@gmail.com">Email me</a>
+    </div>
+    <ul class="cl" id="cl"></ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Divagar Yogananth · London, UK</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const roles = [
+    {k:'ba', step:'Analyse', role:'Business Analyst', col:'#ffc93c', line:'Turning what people need into clear requirements and models.', sk:['Business rules and workflows','UML','Object-oriented analysis','Database design','Jira','SDLC']},
+    {k:'pm', step:'Plan', role:'Project Manager', col:'#ff5d3a', line:'Planning the work, tracking it, and keeping quality on target.', sk:['Software project management','Quality assurance','SDLC','Jira','Teamwork','Clear communication']},
+    {k:'sd', step:'Build', role:'Software Developer', col:'#7ff0c0', line:'Writing clean, structured code backed by real databases.', sk:['Python','pytest','Java','C#','SQL','MySQL','Git']},
+    {k:'wd', step:'Ship', role:'Web Developer', col:'#9fd0ff', line:'Building web apps and getting them live and running.', sk:['HTML5','CSS3','JavaScript','PHP','ASP.NET','GitHub Pages','Docker','AWS']}
+  ];
+
+  const skills = [
+    ['Python','sd'],['pytest (unit testing)','sd pm'],['Tkinter and ttkbootstrap','sd'],['Algorithms and complexity','sd'],['JavaScript','wd'],['CSS3','wd'],['Web accessibility (ARIA)','wd'],['EmailJS','wd'],['GitHub Pages','wd'],['JSON','sd wd'],['Business rules and workflows','ba'],['Java','sd'],['C#','sd'],['VB.NET','sd wd'],['SQL','sd ba'],['MySQL','sd wd'],['Database design','ba sd'],['Object-oriented analysis and design','ba sd'],['UML','ba'],['XML','sd wd'],['HTML5','wd'],['PHP','wd'],['ASP.NET','wd'],['Apache HTTP Server','wd'],['Tomcat','wd'],['Git','sd wd pm'],['Jira','pm ba'],['SDLC','pm ba'],['Software project management','pm'],['Quality assurance','pm'],['SonarQube','pm sd'],['Jenkins (CI/CD)','wd'],['Docker','wd'],['Kubernetes','wd'],['Ansible','wd'],['AWS','wd'],['Maven','sd'],['Nexus','wd'],['Linux','wd sd'],['Bash scripting','wd sd'],['Monitoring tools','wd'],['Communicating with non-technical users','ba pm'],['Problem solving','ba pm sd'],['Teamwork','pm']
+  ];
+
+  /* marquee */
+  const mq = ['Python','JavaScript','Accessible web design','Unit testing','Business analysis','Project management','Web development','SQL','Java','C#','UML','Jira','Docker','AWS','HTML','PHP','ASP.NET'];
+  document.getElementById('mq').innerHTML = [...mq, ...mq].map(t => `<span>${esc(t)}</span>`).join('');
+
+  /* orbit */
+  const s = document.getElementById('orbit');
+  const rc = document.getElementById('rc');
+  const rot = document.getElementById('rot');
+  let cur = 2, auto = true, timer;
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W) return;
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.36;
+    const pw = Math.max(96, Math.min(132, W * 0.26)), ph = 46;
+    const pos = [[cx, cy - R], [cx + R, cy], [cx, cy + R], [cx - R, cy]];
+    const ticks = Array.from({length: 48}, (_, i) => {
+      const a = i / 48 * Math.PI * 2, r1 = R * 1.13, r2 = R * (i % 4 ? 1.16 : 1.2);
+      return `<line x1="${cx + Math.cos(a) * r1}" y1="${cy + Math.sin(a) * r1}" x2="${cx + Math.cos(a) * r2}" y2="${cy + Math.sin(a) * r2}" stroke="rgba(255,255,255,${i % 4 ? .25 : .5})" stroke-width="2"/>`;
+    }).join('');
+    const nodes = roles.map((r, i) => {
+      const [x, y] = pos[i], on = i === cur;
+      return `<g class="nd" data-i="${i}" tabindex="0" role="button" aria-label="${esc(r.step)}: ${esc(r.role)}" style="cursor:pointer">
+        <rect x="${x - pw / 2}" y="${y - ph / 2 + 5}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="#0e1230" opacity=".35"/>
+        <rect x="${x - pw / 2}" y="${y - ph / 2}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${on ? r.col : '#fff'}" stroke="${r.col}" stroke-width="3"/>
+        <text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#0e1230">${esc(r.step)}</text>
+      </g>`;
+    }).join('');
+    const c = roles[cur];
+    s.innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <defs><linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff5d3a"/></linearGradient></defs>
+      ${ticks}
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="14"/>
+      <circle id="ring" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#arc)" stroke-width="4" stroke-dasharray="6 10" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="${R * 0.58}" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/>
+      <circle cx="${cx}" cy="${cy}" r="${R * 0.58 - 10}" fill="#fff"/>
+      <text x="${cx}" y="${cy - 14}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#4b5275">Software lifecycle</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="${Math.max(18, R * 0.15)}" font-weight="700" fill="#2b45ff">${esc(c.step)}</text>
+      <text x="${cx}" y="${cy + 36}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#4b5275">step ${cur + 1} of 4</text>
+      <g id="spin"><circle cx="${cx + R}" cy="${cy}" r="9" fill="#ffc93c" stroke="#2b45ff" stroke-width="3"/>${reduce ? '' : `<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="12s" repeatCount="indefinite"/>`}</g>
+      ${nodes}
+    </svg>`;
+    rc.innerHTML = `<h3>${esc(c.role)}</h3><p>${esc(c.line)}</p><ul>${c.sk.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+
+  let typing;
+  const setRole = (i, from) => {
+    cur = i; draw();
+    const word = roles[i].role;
+    clearInterval(typing);
+    if (reduce) { rot.textContent = word; } else {
+      let n = 0; rot.textContent = '';
+      typing = setInterval(() => { rot.textContent = word.slice(0, ++n); if (n >= word.length) clearInterval(typing); }, 45);
+    }
+    if (from === 'user') { auto = false; clearInterval(timer); setTab(roles[i].k); }
+  };
+  s.addEventListener('click', e => { const g = e.target.closest('.nd'); if (g) setRole(+g.dataset.i, 'user'); });
+  s.addEventListener('keydown', e => { const g = e.target.closest('.nd'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setRole(+g.dataset.i, 'user'); } });
+  if (!reduce) timer = setInterval(() => { if (auto) setRole((cur + 1) % 4); }, 3600);
+  setRole(cur);
+
+  /* skills filter */
+  const tabs = document.getElementById('tabs'), sk = document.getElementById('sk');
+  const colOf = k => (roles.find(r => r.k === k) || {}).col || '#2b45ff';
+  tabs.innerHTML = [['all','All skills'], ...roles.map(r => [r.k, r.role])].map(([k, l]) => `<button type="button" id="tab-${k}" data-k="${k}" aria-pressed="${k === 'all'}">${esc(l)}</button>`).join('');
+  sk.innerHTML = skills.map(([n, k]) => `<li data-k="${k}"><i style="background:${colOf(k.split(' ')[0])}"></i>${esc(n)}</li>`).join('');
+  const setTab = k => {
+    for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.k === k);
+    for (const li of sk.children) {
+      const hit = k === 'all' || li.dataset.k.split(' ').includes(k);
+      li.classList.toggle('off', !hit); li.classList.toggle('on', hit && k !== 'all');
+    }
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.k); });
+
+  /* projects */
+  const projects = [
+    {t:'Book Recommendation Engine', tag:'Python · Algorithms', f:'algo py', ico:'#2b45ff', d:'Recommends books with user-based collaborative filtering: readers with similar tastes get suggestions from each other.', hl:['Jaccard similarity across the 10 closest readers, top 5 scored books','Cold start: new readers get the most popular books','Shows its own time and space complexity for the current data','Unit tests with pytest'], st:['Python','Tkinter','ttkbootstrap','JSON','pytest'], code:'https://github.com/Diva96/book-recommendation-engine'},
+    {t:'Smart Room Scheduler', tag:'Python · Business system', f:'biz py', ico:'#ff5d3a', d:'Conference-room booking for rooms A–E that prevents double-booking and issues unique booking references.', hl:['Rejects overlapping bookings and shows the clash','15-minute slots with a date picker','Optional email confirmations over SMTP, credentials kept out of code','Tests for overlap rules, cancellation and save/load'], st:['Python','ttkbootstrap','tkcalendar','smtplib','pytest'], code:'https://github.com/Diva96/smart-room-scheduler'},
+    {t:'Inventory Management System', tag:'Python · Business system', f:'biz py', ico:'#e0a400', d:'Stock control for a small bookshop: stock levels, low-stock alerts, reorder approvals and monthly reports.', hl:['Reorder queue where a manager approves or dismisses','Stock can never go below zero, and every movement is logged','Monthly bought and sold summary per item','Business rules kept separate from the UI and unit-tested'], st:['Python','ttkbootstrap','JSON','pytest'], code:'https://github.com/Diva96/inventory-management-app'},
+    {t:'ContactBook', tag:'Python · Database', f:'db py', ico:'#1aa37a', d:'Desktop contact manager for student records, with a login screen and admin and standard user roles.', hl:['Role-based access, admin password re-checked for updates and deletes','Parameterised SQL to guard against SQL injection','Validation of IDs, phone numbers and emails'], st:['Python','Tkinter','MySQL','Pillow'], code:'https://github.com/Diva96/ContactBook_Python'},
+    {t:'Scientific Calculator', tag:'Python · GUI', f:'py', ico:'#7a5cff', d:'My first GUI project: a desktop scientific calculator written in an object-oriented style.', hl:['Arithmetic, powers and roots','Two-line display of expression and result','Handles invalid input, such as dividing by zero, without crashing'], st:['Python','Tkinter','OOP'], code:'https://github.com/Diva96/tkinter-calculator'}
+  ];
+  const pfs = [['all','All'],['biz','Business systems'],['algo','Algorithms'],['db','Databases'],['py','Python']];
+  const pf = document.getElementById('pf'), pc = document.getElementById('pc');
+  pf.innerHTML = pfs.map(([k,l]) => `<button type="button" id="pf-${k}" data-k="${k}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+  pc.innerHTML = projects.map(p => `<article class="card" data-f="${esc(p.f)}">
+      <div class="ico" style="background:color-mix(in srgb,${p.ico} 16%,transparent)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${p.ico}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+      <span class="ttag">${esc(p.tag)}</span>
+      <h3>${esc(p.t)}</h3>
+      <p>${esc(p.d)}</p>
+      <ul class="hl">${p.hl.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+      <ul class="stack">${p.st.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="lk"><a href="${esc(p.code)}">View code on GitHub →</a></div>
+    </article>`).join('');
+  pf.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of pf.children) x.setAttribute('aria-pressed', x === b);
+    for (const c of pc.children) c.classList.toggle('hide', b.dataset.k !== 'all' && !c.dataset.f.split(' ').includes(b.dataset.k));
+  });
+
+  /* contact */
+  const rows = [['Email','Divayoga4@gmail.com','mailto:Divayoga4@gmail.com'],['LinkedIn','linkedin.com/in/divagar-yogananth','https://www.linkedin.com/in/divagar-yogananth'],['GitHub','github.com/Diva96','https://github.com/Diva96']];
+  const cl = document.getElementById('cl');
+  cl.innerHTML = rows.map(([k, v, h]) => `<li><b>${esc(k)}</b><a href="${esc(h)}">${esc(v)}</a><button class="copy" type="button" data-v="${esc(v)}">Copy</button></li>`).join('');
+  cl.addEventListener('click', e => {
+    const b = e.target.closest('.copy'); if (!b) return;
+    navigator.clipboard.writeText(b.dataset.v).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); }).catch(() => { b.textContent = 'Select to copy'; });
+  });
+
+  /* nav shadow */
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 20), {passive: true});
+}
+</script>
+</body>
+</html>
